@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,18..72,400;0,18..72,500;1,18..72,400&display=swap">
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #FAF8F3; color: #1C1A16; font-family: 'Hanken Grotesk', system-ui, sans-serif; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+    ::selection { background: rgba(194,84,43,0.18); }
+    a { color: inherit; }
+  </style>
+</helmet>
+
+<div style="--accent: {{ accent }}; min-height: 100vh; background: #FAF8F3;">
+
+  <header style="position: sticky; top: 0; z-index: 20; background: rgba(250,248,243,0.85); backdrop-filter: saturate(160%) blur(10px); border-bottom: 1px solid #E6E0D2;">
+    <div style="max-width: 760px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+      <button onClick="{{ goAbout }}" style="background: none; border: none; cursor: pointer; padding: 0; font-family: 'Newsreader', serif; font-size: 19px; font-weight: 500; color: #1C1A16; letter-spacing: -0.01em;">Huw Rose</button>
+      <nav style="display: flex; align-items: center; gap: 22px;">
+        <button onClick="{{ goAbout }}" style="background: none; border: none; cursor: pointer; padding: 4px 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: {{ cAbout }};">About</button>
+        <button onClick="{{ goCase }}" style="background: none; border: none; cursor: pointer; padding: 4px 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: {{ cCase }};">Case study</button>
+        <button onClick="{{ goProjects }}" style="background: none; border: none; cursor: pointer; padding: 4px 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: {{ cProjects }};">Projects</button>
+        <button onClick="{{ goContact }}" style="background: none; border: none; cursor: pointer; padding: 4px 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: {{ cContact }};">Contact</button>
+      </nav>
+    </div>
+  </header>
+
+  <main style="max-width: 760px; margin: 0 auto; padding: 0 24px;">
+
+    <!-- ABOUT -->
+    <sc-if value="{{ isAbout }}" hint-placeholder-val="{{ true }}">
+    <section>
+      <div style="padding: 88px 0 0;">
+        <p style="margin: 0 0 28px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #A39B8E;">Product Manager &nbsp;·&nbsp; London</p>
+        <h1 style="margin: 0; font-family: 'Newsreader', serif; font-weight: 400; font-size: 52px; line-height: 1.06; letter-spacing: -0.02em; color: #1C1A16; max-width: 16ch;">I turn manual operational work into <em style="font-style: italic; color: var(--accent, #C2542B);">model&#8209;backed</em> product.</h1>
+        <p style="margin: 32px 0 0; font-size: 19px; line-height: 1.62; color: #4A453D; max-width: 56ch;">I&rsquo;ve spent six years building the automation and ML features that help operations teams scale, most recently leading the Automation Squad at Motorway. I take expensive, manual processes and turn them into product. I&rsquo;m currently consulting independently.</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 52px; padding-top: 36px; border-top: 1px solid #E6E0D2;">
+        <div>
+          <div style="font-family: 'Newsreader', serif; font-size: 50px; line-height: 1; color: var(--accent, #C2542B);">30%</div>
+          <div style="margin-top: 12px; font-size: 13.5px; line-height: 1.45; color: #6E675C; max-width: 20ch;">smaller third-party ops team after automated verification</div>
+        </div>
+        <div>
+          <div style="font-family: 'Newsreader', serif; font-size: 50px; line-height: 1; color: var(--accent, #C2542B);">20%</div>
+          <div style="margin-top: 12px; font-size: 13.5px; line-height: 1.45; color: #6E675C; max-width: 20ch;">lift in conversion from a lead-prioritisation engine</div>
+        </div>
+        <div>
+          <div style="font-family: 'Newsreader', serif; font-size: 50px; line-height: 1; color: var(--accent, #C2542B);">70%</div>
+          <div style="margin-top: 12px; font-size: 13.5px; line-height: 1.45; color: #6E675C; max-width: 20ch;">of sales accepted self-serve, no agent needed</div>
+        </div>
+      </div>
+
+      <div style="margin-top: 64px;">
+        <p style="margin: 0 0 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #A39B8E;">Experience</p>
+
+        <div style="margin-top: 12px;">
+          <div style="display: flex; flex-direction: column; gap: 8px; padding: 26px 0; border-top: 1px solid #E6E0D2;">
+            <div style="display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;">
+              <span style="font-size: 17px; font-weight: 600; color: #1C1A16;">Product Consultant</span>
+              <span style="font-size: 15px; color: #6E675C;">T-minus</span>
+              <span style="margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A39B8E;">Apr 2026 &ndash; present</span>
+            </div>
+            <p style="margin: 0; font-size: 15.5px; line-height: 1.62; color: #4A453D; max-width: 62ch;">Productising a leadership-coaching function for a company serving Monzo, Deliveroo, and Unilever. Turning a bespoke, consultant-led offer into a packaged, repeatable product with AI-assisted tooling.</p>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 8px; padding: 26px 0; border-top: 1px solid #E6E0D2;">
+            <div style="display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;">
+              <span style="font-size: 17px; font-weight: 600; color: #1C1A16;">Lead Product Manager</span>
+              <span style="font-size: 15px; color: #6E675C;">Motorway</span>
+              <span style="margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A39B8E;">Feb 2023 &ndash; Mar 2026</span>
+            </div>
+            <p style="margin: 0; font-size: 15.5px; line-height: 1.62; color: #4A453D; max-width: 62ch;">Led the Automation Squad shipping model-backed verification: computer vision for document validity, AI-assisted identity cross-referencing. Reduced the third-party ops team by 30%. Built a lead-prioritisation engine that lifted conversion by 20%. Managed 2 PMs. <button onClick="{{ goCase }}" style="background: none; border: none; padding: 0; cursor: pointer; font-family: inherit; font-size: 15.5px; color: var(--accent, #C2542B); text-decoration: underline; text-underline-offset: 3px;">Read the case study &rarr;</button></p>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 8px; padding: 26px 0; border-top: 1px solid #E6E0D2;">
+            <div style="display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;">
+              <span style="font-size: 17px; font-weight: 600; color: #1C1A16;">Senior Product Manager</span>
+              <span style="font-size: 15px; color: #6E675C;">Motorway</span>
+              <span style="margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A39B8E;">Sep 2021 &ndash; Jan 2023</span>
+            </div>
+            <p style="margin: 0; font-size: 15.5px; line-height: 1.62; color: #4A453D; max-width: 62ch;">Architected CRM integrations with Zendesk and Freshsales, enabling real-time data sync across the customer lifecycle. Established the measurement system for automation features that remains the squad&rsquo;s source of truth today.</p>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 8px; padding: 26px 0; border-top: 1px solid #E6E0D2;">
+            <div style="display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;">
+              <span style="font-size: 17px; font-weight: 600; color: #1C1A16;">Product Manager</span>
+              <span style="font-size: 15px; color: #6E675C;">Motorway</span>
+              <span style="margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A39B8E;">Nov 2019 &ndash; Sep 2021</span>
+            </div>
+            <p style="margin: 0; font-size: 15.5px; line-height: 1.62; color: #4A453D; max-width: 62ch;">Joined pre-scale. Built the self-service post-sale journey combining triggered communications with a personalised portal, enabling 70% of customers to accept their sale without agent intervention.</p>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 8px; padding: 26px 0; border-top: 1px solid #E6E0D2;">
+            <div style="display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;">
+              <span style="font-size: 17px; font-weight: 600; color: #1C1A16;">Product Manager</span>
+              <span style="font-size: 15px; color: #6E675C;">Swoon Editions</span>
+              <span style="margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A39B8E;">2017 &ndash; 2019</span>
+            </div>
+            <p style="margin: 0; font-size: 15.5px; line-height: 1.62; color: #4A453D; max-width: 62ch;">Built a just-in-time inventory system reducing warehouse costs by 25%. Introduced an A/B testing programme that lifted add-to-basket from listings pages by 10%. Defined the architecture for a modular, event-driven platform.</p>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 8px; padding: 26px 0; border-top: 1px solid #E6E0D2; border-bottom: 1px solid #E6E0D2;">
+            <div style="display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;">
+              <span style="font-size: 17px; font-weight: 600; color: #1C1A16;">Earlier roles</span>
+              <span style="font-size: 15px; color: #6E675C;">Swoon Editions, nCrowd</span>
+              <span style="margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A39B8E;">2014 &ndash; 2017</span>
+            </div>
+            <p style="margin: 0; font-size: 15.5px; line-height: 1.62; color: #4A453D; max-width: 62ch;">Site Merchandising Manager and Content Editor at Swoon Editions. UK Publishing Manager at nCrowd.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    </sc-if>
+
+    <!-- CASE STUDY -->
+    <sc-if value="{{ isCase }}" hint-placeholder-val="{{ false }}">
+    <section>
+      <div style="padding: 88px 0 0;">
+        <button onClick="{{ goAbout }}" style="background: none; border: none; padding: 0; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: #A39B8E;">&larr; Back to about</button>
+        <p style="margin: 24px 0 16px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent, #C2542B);">Case study &nbsp;·&nbsp; Motorway</p>
+        <h1 style="margin: 0; font-family: 'Newsreader', serif; font-weight: 400; font-size: 46px; line-height: 1.08; letter-spacing: -0.02em; color: #1C1A16; max-width: 18ch;">Automating identity and document checks.</h1>
+        <p style="margin: 18px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #6E675C;">Lead PM, Automation Squad &nbsp;·&nbsp; Feb 2023 &ndash; Mar 2026</p>
+        <p style="margin: 28px 0 0; font-size: 20px; line-height: 1.55; color: #3E3A33; max-width: 60ch;">A small squad replaced manual document and identity checks with model-backed verification, reducing the third-party ops team by 30% without weakening fraud detection.</p>
+      </div>
+
+      <div style="margin: 44px 0; height: 300px; border: 1px solid #E6E0D2; border-radius: 6px; background: repeating-linear-gradient(135deg, #F1ECE0 0 11px, #ECE6D8 11px 22px); display: flex; align-items: center; justify-content: center;">
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A39B8E; background: #FAF8F3; padding: 6px 12px; border-radius: 4px;">[ reviewer console &mdash; confidence score + flagged reasons ]</span>
+      </div>
+
+      <div style="margin-top: 12px;">
+        <p style="margin: 0 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent, #C2542B);">01 &mdash; Context</p>
+        <p style="margin: 0; font-size: 17px; line-height: 1.66; color: #3E3A33; max-width: 64ch;">Every sale on Motorway depends on two checks: that the seller is who they claim to be, and that the vehicle documents are genuine. For years a third-party operations team reviewed documents and cross-referenced identity by hand. This was accurate but slow and expensive, and it scaled linearly: every extra sale meant another minute of human review.</p>
+      </div>
+
+      <div style="margin-top: 40px;">
+        <p style="margin: 0 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent, #C2542B);">02 &mdash; The problem</p>
+        <p style="margin: 0 0 16px; font-size: 17px; line-height: 1.66; color: #3E3A33; max-width: 64ch;">As listing volume grew, manual verification became the bottleneck. Cost rose with volume, review times stretched and caused sellers to drop off, and accuracy varied between reviewers. Hiring more reviewers would have kept those costs scaling indefinitely, so we set out to identify <strong style="color: #1C1A16; font-weight: 600;">which checks needed a person and which did not.</strong></p>
+      </div>
+
+      <div style="margin-top: 40px;">
+        <p style="margin: 0 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent, #C2542B);">03 &mdash; Constraints</p>
+        <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; max-width: 64ch;">
+          <li style="display: flex; gap: 12px; font-size: 17px; line-height: 1.6; color: #3E3A33;"><span style="color: var(--accent, #C2542B);">&mdash;</span> Fraud detection could not get weaker.</li>
+          <li style="display: flex; gap: 12px; font-size: 17px; line-height: 1.6; color: #3E3A33;"><span style="color: var(--accent, #C2542B);">&mdash;</span> Compliance and ops had to understand and trust the system, so a black box was not an option.</li>
+          <li style="display: flex; gap: 12px; font-size: 17px; line-height: 1.6; color: #3E3A33;"><span style="color: var(--accent, #C2542B);">&mdash;</span> Decisions had to be auditable after the fact.</li>
+          <li style="display: flex; gap: 12px; font-size: 17px; line-height: 1.6; color: #3E3A33;"><span style="color: var(--accent, #C2542B);">&mdash;</span> A small squad: 2 PMs, engineering, and data science.</li>
+        </ul>
+      </div>
+
+      <div style="margin-top: 40px;">
+        <p style="margin: 0 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent, #C2542B);">04 &mdash; The bet</p>
+        <p style="margin: 0; font-size: 17px; line-height: 1.66; color: #3E3A33; max-width: 64ch;">We treated verification as a <strong style="color: #1C1A16; font-weight: 600;">triage problem.</strong> Computer vision validates document authenticity and AI-assisted cross-referencing confirms identity, each producing a confidence score. Only edge cases are routed to a human reviewer, so reviewers spend their time on the cases that need judgement.</p>
+      </div>
+
+      <div style="margin: 40px 0; height: 260px; border: 1px solid #E6E0D2; border-radius: 6px; background: repeating-linear-gradient(135deg, #F1ECE0 0 11px, #ECE6D8 11px 22px); display: flex; align-items: center; justify-content: center;">
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A39B8E; background: #FAF8F3; padding: 6px 12px; border-radius: 4px;">[ confidence-routing flow &mdash; auto-pass / review / reject ]</span>
+      </div>
+
+      <div style="margin-top: 40px;">
+        <p style="margin: 0 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent, #C2542B);">05 &mdash; What we shipped</p>
+        <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; max-width: 64ch;">
+          <li style="display: flex; gap: 12px; font-size: 17px; line-height: 1.6; color: #3E3A33;"><span style="color: var(--accent, #C2542B);">01</span> A CV document-validity model catching tampered and mismatched paperwork.</li>
+          <li style="display: flex; gap: 12px; font-size: 17px; line-height: 1.6; color: #3E3A33;"><span style="color: var(--accent, #C2542B);">02</span> AI-assisted identity cross-referencing across data sources.</li>
+          <li style="display: flex; gap: 12px; font-size: 17px; line-height: 1.6; color: #3E3A33;"><span style="color: var(--accent, #C2542B);">03</span> A reviewer console showing the confidence score and the reasons behind it.</li>
+          <li style="display: flex; gap: 12px; font-size: 17px; line-height: 1.6; color: #3E3A33;"><span style="color: var(--accent, #C2542B);">04</span> A measurement system that is still the squad&rsquo;s source of truth today.</li>
+        </ul>
+      </div>
+
+      <div style="margin-top: 48px; padding-top: 36px; border-top: 1px solid #E6E0D2;">
+        <p style="margin: 0 0 24px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent, #C2542B);">06 &mdash; Outcome</p>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;">
+          <div>
+            <div style="font-family: 'Newsreader', serif; font-size: 46px; line-height: 1; color: var(--accent, #C2542B);">30%</div>
+            <div style="margin-top: 10px; font-size: 13.5px; line-height: 1.45; color: #6E675C; max-width: 20ch;">reduction in the third-party ops team</div>
+          </div>
+          <div>
+            <div style="font-family: 'Newsreader', serif; font-size: 46px; line-height: 1; color: var(--accent, #C2542B);">faster</div>
+            <div style="margin-top: 10px; font-size: 13.5px; line-height: 1.45; color: #6E675C; max-width: 20ch;">review turnaround, with fraud detection held steady</div>
+          </div>
+          <div>
+            <div style="font-family: 'Newsreader', serif; font-size: 46px; line-height: 1; color: var(--accent, #C2542B);">still on</div>
+            <div style="margin-top: 10px; font-size: 13.5px; line-height: 1.45; color: #6E675C; max-width: 20ch;">the measurement system runs as the source of truth</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 44px; background: #F4F1E9; border: 1px solid #E6E0D2; border-radius: 8px; padding: 28px 30px;">
+        <p style="margin: 0 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #A39B8E;">What I&rsquo;d do differently</p>
+        <p style="margin: 0; font-size: 17px; line-height: 1.66; color: #3E3A33;">I&rsquo;d build the reviewer console earlier. We first treated it as a thin layer over the models, but it turned out to be the most important part of the product. Building the models was relatively straightforward; getting ops to trust them enough to act on their output took longer, and the console was where that trust was built.</p>
+      </div>
+
+      <div style="margin: 48px 0 0; display: flex; gap: 16px; flex-wrap: wrap;">
+        <button onClick="{{ goProjects }}" style="background: none; border: 1px solid #1C1A16; border-radius: 999px; padding: 12px 22px; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: #1C1A16;">See side projects</button>
+        <button onClick="{{ goContact }}" style="background: var(--accent, #C2542B); border: 1px solid var(--accent, #C2542B); border-radius: 999px; padding: 12px 22px; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: #FAF8F3;">Get in touch &rarr;</button>
+      </div>
+    </section>
+    </sc-if>
+
+    <!-- PROJECTS -->
+    <sc-if value="{{ isProjects }}" hint-placeholder-val="{{ false }}">
+    <section>
+      <div style="padding: 88px 0 0;">
+        <p style="margin: 0 0 28px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #A39B8E;">Side projects</p>
+        <h1 style="margin: 0; font-family: 'Newsreader', serif; font-weight: 400; font-size: 52px; line-height: 1.06; letter-spacing: -0.02em; color: #1C1A16; max-width: 14ch;">Things built for the love of building.</h1>
+        <p style="margin: 28px 0 0; font-size: 19px; line-height: 1.6; color: #4A453D; max-width: 52ch;">Projects I build in my own time, usually somewhere between craft and hardware.</p>
+      </div>
+
+      <div style="margin-top: 52px; display: flex; flex-direction: column; gap: 28px;">
+
+        <div style="border: 1px solid #E6E0D2; border-radius: 10px; overflow: hidden; background: #FFFFFF;">
+          <div style="height: 240px; background: repeating-linear-gradient(135deg, #F1ECE0 0 11px, #ECE6D8 11px 22px); display: flex; align-items: center; justify-content: center; border-bottom: 1px solid #E6E0D2;">
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A39B8E; background: #FFFFFF; padding: 6px 12px; border-radius: 4px;">[ app screens &mdash; timer + presets under red light ]</span>
+          </div>
+          <div style="padding: 30px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent, #C2542B); border: 1px solid #E6E0D2; border-radius: 999px; padding: 5px 11px;">iOS app</span>
+              <span style="font-size: 22px; color: #A39B8E;">&#8599;</span>
+            </div>
+            <p style="margin: 18px 0 0; font-family: 'Newsreader', serif; font-size: 28px; font-weight: 500; color: #1C1A16; letter-spacing: -0.01em;">Darkroom Timer</p>
+            <p style="margin: 12px 0 0; font-size: 16px; line-height: 1.62; color: #4A453D; max-width: 56ch;">A precision timer for analogue darkroom printing, designed for working under red light. It includes process presets for common papers and films, chemistry tracking, and hands-free voice control.</p>
+            <div style="margin-top: 20px; display: flex; gap: 8px; flex-wrap: wrap;">
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #6E675C; border: 1px solid #E6E0D2; border-radius: 999px; padding: 6px 12px;">SwiftUI</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #6E675C; border: 1px solid #E6E0D2; border-radius: 999px; padding: 6px 12px;">Process presets</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #6E675C; border: 1px solid #E6E0D2; border-radius: 999px; padding: 6px 12px;">Voice commands</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #6E675C; border: 1px solid #E6E0D2; border-radius: 999px; padding: 6px 12px;">Chemistry tracking</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 28px;">
+          <div style="border: 1px dashed #D8D1C0; border-radius: 10px; padding: 40px 28px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-height: 180px; background: rgba(255,255,255,0.4);">
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: #A39B8E;">Next project</span>
+            <p style="margin: 14px 0 0; font-family: 'Newsreader', serif; font-size: 22px; color: #A39B8E;">Drop a second project here</p>
+            <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #B4AC9E; max-width: 30ch;">Same card pattern &mdash; one screen placeholder, a tag, a tight description.</p>
+          </div>
+          <div style="border: 1px dashed #D8D1C0; border-radius: 10px; padding: 40px 28px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-height: 180px; background: rgba(255,255,255,0.4);">
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: #A39B8E;">Next project</span>
+            <p style="margin: 14px 0 0; font-family: 'Newsreader', serif; font-size: 22px; color: #A39B8E;">&hellip;and a third</p>
+            <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #B4AC9E; max-width: 30ch;">Three cards make the grid feel intentional rather than empty.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    </sc-if>
+
+    <!-- CONTACT -->
+    <sc-if value="{{ isContact }}" hint-placeholder-val="{{ false }}">
+    <section>
+      <div style="padding: 88px 0 0;">
+        <p style="margin: 0 0 28px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #A39B8E;">Contact</p>
+        <h1 style="margin: 0; font-family: 'Newsreader', serif; font-weight: 400; font-size: 52px; line-height: 1.06; letter-spacing: -0.02em; color: #1C1A16; max-width: 16ch;">Get in <em style="font-style: italic; color: var(--accent, #C2542B);">touch</em>.</h1>
+        <p style="margin: 30px 0 0; font-size: 19px; line-height: 1.62; color: #4A453D; max-width: 54ch;">I&rsquo;m a London-based product lead, currently consulting. I&rsquo;m interested in operationally heavy and ML-shaped problems, with teams that want to ship.</p>
+      </div>
+
+      <div style="margin-top: 44px; padding-top: 36px; border-top: 1px solid #E6E0D2;">
+        <p style="margin: 0 0 18px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #A39B8E;">What I&rsquo;m open to</p>
+        <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; max-width: 60ch;">
+          <li style="display: flex; gap: 12px; font-size: 17px; line-height: 1.6; color: #3E3A33;"><span style="color: var(--accent, #C2542B);">&mdash;</span> Senior / lead PM roles at scale-ups solving hard operational or automation problems.</li>
+          <li style="display: flex; gap: 12px; font-size: 17px; line-height: 1.6; color: #3E3A33;"><span style="color: var(--accent, #C2542B);">&mdash;</span> Productising bespoke, consultant-led services into repeatable products.</li>
+          <li style="display: flex; gap: 12px; font-size: 17px; line-height: 1.6; color: #3E3A33;"><span style="color: var(--accent, #C2542B);">&mdash;</span> Selected product and AI-tooling advisory.</li>
+        </ul>
+      </div>
+
+      <div style="margin-top: 40px; display: flex; flex-direction: column; gap: 0; border: 1px solid #E6E0D2; border-radius: 10px; overflow: hidden; background: #FFFFFF;">
+        <a href="/cdn-cgi/l/email-protection#fc9499909093bc94898b8e938f99d29f9391" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 26px; text-decoration: none; border-bottom: 1px solid #E6E0D2;">
+          <span style="display: flex; flex-direction: column; gap: 4px;">
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: #A39B8E;">Email</span>
+            <span style="font-size: 18px; color: #1C1A16;"><span class="__cf_email__" data-cfemail="eb838e878784ab839e9c9984988ec5888486">[email&#160;protected]</span></span>
+          </span>
+          <span style="font-size: 20px; color: var(--accent, #C2542B);">&#8599;</span>
+        </a>
+        <a href="https://www.linkedin.com/in/huw-rose/" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 26px; text-decoration: none;">
+          <span style="display: flex; flex-direction: column; gap: 4px;">
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: #A39B8E;">LinkedIn</span>
+            <span style="font-size: 18px; color: #1C1A16;">in/huw-rose</span>
+          </span>
+          <span style="font-size: 20px; color: var(--accent, #C2542B);">&#8599;</span>
+        </a>
+      </div>
+      <p style="margin: 16px 2px 0; font-size: 13px; color: #B4AC9E;">Swap in your real email address &mdash; <span style="font-family: 'JetBrains Mono', monospace;"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="1078757c7c7f50786567627f63753e737f7d">[email&#160;protected]</a></span> is a placeholder.</p>
+    </section>
+    </sc-if>
+
+  </main>
+
+  <footer style="max-width: 760px; margin: 96px auto 0; padding: 28px 24px 40px; border-top: 1px solid #E6E0D2; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+    <span style="font-family: 'Newsreader', serif; font-size: 16px; color: #1C1A16;">Huw Rose</span>
+    <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A39B8E;">2026</span>
+  </footer>
+
+</div>
+</x-dc>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="text/x-dc" data-dc-script data-props="{
+  &quot;accentColor&quot;: { &quot;editor&quot;: &quot;color&quot;, &quot;default&quot;: &quot;#C2542B&quot;, &quot;options&quot;: [&quot;#C2542B&quot;, &quot;#2F5BBF&quot;, &quot;#3C7A4E&quot;, &quot;#1C1A16&quot;] }
+}">
+class Component extends DCLogic {
+  state = { screen: 'about' };
+
+  go(screen) {
+    this.setState({ screen });
+    if (typeof window !== 'undefined') {
+      try { window.scrollTo(0, 0); } catch (e) {}
+    }
+  }
+
+  renderVals() {
+    const s = this.state.screen;
+    const accent = this.props.accentColor ?? '#C2542B';
+    const ac = (x) => (s === x ? accent : '#6E675C');
+    return {
+      accent,
+      isAbout: s === 'about',
+      isCase: s === 'case',
+      isProjects: s === 'projects',
+      isContact: s === 'contact',
+      goAbout: () => this.go('about'),
+      goCase: () => this.go('case'),
+      goProjects: () => this.go('projects'),
+      goContact: () => this.go('contact'),
+      cAbout: ac('about'),
+      cCase: ac('case'),
+      cProjects: ac('projects'),
+      cContact: ac('contact'),
+    };
+  }
+}
+</script>
+</body>
+</html>
