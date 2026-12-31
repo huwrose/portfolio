@@ -12,7 +12,11 @@
 <meta property="og:description" content="Lead Product Manager in London with 9+ years across marketplaces, e-commerce and operations. Now leading AI transformation at T–minus; previously Motorway.">
 <meta property="og:url" content="https://huwrose.co.uk/">
 <meta property="og:locale" content="en_GB">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://huwrose.co.uk/images/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Huw Rose, Lead Product Manager, London. I turn hard, ambiguous problems into products people use.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32x32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon-16x16.png" sizes="16x16" type="image/png">
@@ -38,15 +42,38 @@
   .site-nav a:hover { color: #1C1A16; }
   .site-nav a[aria-current] { color: var(--accent-text); }
 
+  h1 { text-wrap: balance; }
   .title { font-size: clamp(40px, 11vw, 52px); }
   .title-case { font-size: clamp(36px, 10vw, 46px); }
   .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .outcome { display: grid; grid-template-columns: 1fr 2fr; gap: 28px; }
+
+  .btn { display: inline-block; border: 1px solid #1C1A16; border-radius: 999px; padding: 14px 22px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; color: #1C1A16; transition: background-color 0.15s, color 0.15s, border-color 0.15s; }
+  .btn:hover { background: #1C1A16; color: #FAF8F3; }
+  .btn-primary { background: var(--accent-text); border-color: var(--accent-text); color: #FAF8F3; }
+  .btn-primary:hover { background: #8F3A1B; border-color: #8F3A1B; }
+  .card-link { transition: border-color 0.15s; }
+  .card-link:hover { border-color: #6E675C !important; }
+  .row-link { transition: background-color 0.15s; }
+  .row-link:hover { background: #F4F1E9; }
+  :focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
+  .row-link:focus-visible { outline-offset: -3px; }
+
+  .flow { display: grid; grid-template-columns: 1fr 28px 1.15fr 28px 1.35fr; align-items: center; margin: 28px 0 0; }
+  .flow-step { background: #FFFFFF; border: 1px solid #E6E0D2; border-radius: 8px; padding: 16px 18px; font-size: 14px; line-height: 1.5; color: #4A453D; }
+  .flow-step strong { display: block; font-size: 15px; font-weight: 600; color: #1C1A16; }
+  .flow-ends { display: grid; gap: 12px; }
+  .flow-human { border-color: var(--accent-text); }
+  .flow svg { display: block; margin: 0 auto; }
 
   @media (max-width: 560px) {
+    .flow { grid-template-columns: 1fr; gap: 8px; }
+    .flow svg { transform: rotate(90deg); }
     .site-bar { flex-direction: column; align-items: stretch !important; gap: 2px !important; padding: 12px 24px 0 !important; }
     .site-nav { justify-content: space-between; gap: 10px; }
     .site-nav a { margin: 0; letter-spacing: 0; }
     .stats { grid-template-columns: 1fr; gap: 24px; }
+    .outcome { grid-template-columns: 1fr; gap: 20px; }
     .stats > div { display: grid; grid-template-columns: 132px 1fr; align-items: center; }
     .stats > div > div:last-child { margin-top: 0 !important; max-width: 28ch !important; }
   }
@@ -77,7 +104,7 @@
       <div style="padding: 88px 0 0;">
         <p style="margin: 0 0 28px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #6E675C;">Lead Product Manager &nbsp;·&nbsp; London</p>
         <h1 class="title" style="margin: 0; font-family: 'Newsreader', serif; font-weight: 400; line-height: 1.06; letter-spacing: -0.02em; color: #1C1A16; max-width: 16ch;">I turn hard, ambiguous problems into <em style="font-style: italic; color: var(--accent);">products people use</em>.</h1>
-        <p style="margin: 32px 0 0; font-size: 19px; line-height: 1.62; color: #4A453D; max-width: 56ch;">I&rsquo;m a product lead based in London with 9+ years building across marketplaces, e-commerce, and operations. Taking complex opportunities and shaping them into beautiful, shipped products that move the dial and put a smile on customers' faces. I spent three years leading the Automation Squad at Motorway, and I&rsquo;m now leading AI transformation at T&ndash;minus as a consultant.</p>
+        <p style="margin: 32px 0 0; font-size: 19px; line-height: 1.62; color: #4A453D; max-width: 56ch;">I&rsquo;m a product lead based in London with 9+ years building across marketplaces, e-commerce, and operations. I take complex opportunities and shape them into beautiful, shipped products that move the dial and put a smile on customers&rsquo; faces. I spent three years leading the Automation Squad at Motorway, and I&rsquo;m now leading AI transformation at T&ndash;minus as a consultant.</p>
       </div>
 
       <div class="stats" style="margin-top: 52px; padding-top: 36px; border-top: 1px solid #E6E0D2;">
@@ -154,6 +181,11 @@
           </div>
         </div>
       </div>
+
+      <div style="margin: 48px 0 0; display: flex; gap: 16px; flex-wrap: wrap;">
+        <a href="#case" class="btn">Read the case study</a>
+        <a href="#contact" class="btn btn-primary">Get in touch &rarr;</a>
+      </div>
     </section>
 
     <!-- CASE STUDY -->
@@ -163,12 +195,12 @@
         <p style="margin: 24px 0 16px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-text);">Case study &nbsp;·&nbsp; Motorway</p>
         <h1 class="title-case" style="margin: 0; font-family: 'Newsreader', serif; font-weight: 400; line-height: 1.08; letter-spacing: -0.02em; color: #1C1A16; max-width: 18ch;">Automating identity and document checks.</h1>
         <p style="margin: 18px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #6E675C;">Lead PM, Automation Squad &nbsp;·&nbsp; Feb 2023 &ndash; Mar 2026</p>
-        <p style="margin: 28px 0 0; font-size: 20px; line-height: 1.55; color: #3E3A33; max-width: 60ch;">A small squad replaced manual document and identity checks with model-backed verification, reducing the third-party verification vendor&rsquo;s workload by 30% without weakening fraud detection.</p>
+        <p style="margin: 28px 0 0; font-size: 20px; line-height: 1.55; color: #3E3A33; max-width: 60ch;">A small squad used model-backed verification to automate routine document and identity checks, reducing the third-party verification vendor&rsquo;s workload by 30% without weakening fraud detection.</p>
       </div>
 
       <div style="margin-top: 44px;">
         <h2 style="margin: 0 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-text); font-weight: 400;">01 &mdash; Context</h2>
-        <p style="margin: 0; font-size: 17px; line-height: 1.66; color: #3E3A33; max-width: 64ch;">Every sale on Motorway depends on two checks: that the seller is who they claim to be, and that the vehicle documents are genuine. For years a third-party operations team reviewed documents and cross-referenced identity by hand. This was accurate but slow and expensive, and it scaled linearly: every extra sale meant another minute of human review.</p>
+        <p style="margin: 0; font-size: 17px; line-height: 1.66; color: #3E3A33; max-width: 64ch;">Every sale on Motorway depends on two checks: that the seller is who they claim to be, and that the vehicle documents are genuine. For years a third-party operations team reviewed documents and cross-referenced identity by hand. This was slow and expensive, and it scaled linearly: every extra sale meant another minute of human review.</p>
       </div>
 
       <div style="margin-top: 40px;">
@@ -189,33 +221,35 @@
       <div style="margin-top: 40px;">
         <h2 style="margin: 0 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-text); font-weight: 400;">04 &mdash; The bet</h2>
         <p style="margin: 0; font-size: 17px; line-height: 1.66; color: #3E3A33; max-width: 64ch;">We treated verification as a <strong style="color: #1C1A16; font-weight: 600;">triage problem.</strong> Computer vision validates document authenticity and AI-assisted cross-referencing confirms identity, each producing a confidence score. Only edge cases are routed to a human reviewer, so reviewers spend their time on the cases that need judgement.</p>
+        <div class="flow" role="group" aria-label="How a check is triaged">
+          <div class="flow-step"><strong>Seller submits</strong>Vehicle documents and identity details</div>
+          <svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="#6E675C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h17M13 1l5 5-5 5"/></svg>
+          <div class="flow-step"><strong>Models check</strong>Document validity and identity, each with a confidence score</div>
+          <svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="#6E675C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h17M13 1l5 5-5 5"/></svg>
+          <div class="flow-ends">
+            <div class="flow-step"><strong>Routine case</strong>No human review needed</div>
+            <div class="flow-step flow-human"><strong>Edge case</strong>A reviewer decides, using a console that shows the score and the reasons behind it</div>
+          </div>
+        </div>
       </div>
 
       <div style="margin-top: 40px;">
         <h2 style="margin: 0 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-text); font-weight: 400;">05 &mdash; What we shipped</h2>
         <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; max-width: 64ch;">
-          <li style="display: flex; gap: 12px; font-size: 17px; line-height: 1.6; color: #3E3A33;"><span style="color: var(--accent-text);">01</span> A CV document-validity model catching tampered and mismatched paperwork.</li>
+          <li style="display: flex; gap: 12px; font-size: 17px; line-height: 1.6; color: #3E3A33;"><span style="color: var(--accent-text);">01</span> A computer vision model for document validity, catching tampered and mismatched paperwork.</li>
           <li style="display: flex; gap: 12px; font-size: 17px; line-height: 1.6; color: #3E3A33;"><span style="color: var(--accent-text);">02</span> AI-assisted identity cross-referencing across data sources.</li>
           <li style="display: flex; gap: 12px; font-size: 17px; line-height: 1.6; color: #3E3A33;"><span style="color: var(--accent-text);">03</span> A reviewer console showing the confidence score and the reasons behind it.</li>
-          <li style="display: flex; gap: 12px; font-size: 17px; line-height: 1.6; color: #3E3A33;"><span style="color: var(--accent-text);">04</span> A measurement system that became the source of truth for the squad&rsquo;s roadmap decisions.</li>
         </ul>
       </div>
 
       <div style="margin-top: 48px; padding-top: 36px; border-top: 1px solid #E6E0D2;">
         <h2 style="margin: 0 0 24px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-text); font-weight: 400;">06 &mdash; Outcome</h2>
-        <div class="stats">
+        <div class="outcome">
           <div>
             <div style="font-family: 'Newsreader', serif; font-size: 46px; line-height: 1; color: var(--accent);">30%</div>
             <div style="margin-top: 10px; font-size: 13.5px; line-height: 1.45; color: #6E675C; max-width: 20ch;">reduction in the third-party vendor&rsquo;s workload</div>
           </div>
-          <div>
-            <div style="font-family: 'Newsreader', serif; font-size: 46px; line-height: 1; color: var(--accent);">faster</div>
-            <div style="margin-top: 10px; font-size: 13.5px; line-height: 1.45; color: #6E675C; max-width: 20ch;">review turnaround, with fraud detection held steady</div>
-          </div>
-          <div>
-            <div style="font-family: 'Newsreader', serif; font-size: 46px; line-height: 1; color: var(--accent);">one</div>
-            <div style="margin-top: 10px; font-size: 13.5px; line-height: 1.45; color: #6E675C; max-width: 20ch;">measurement system as the source of truth for roadmap decisions</div>
-          </div>
+          <p style="margin: 0; font-size: 17px; line-height: 1.66; color: #3E3A33; max-width: 46ch;">Review turnaround got faster, and fraud detection held steady. We tracked it with the measurement system I&rsquo;d set up in my previous role: verification completion rates, hand-off rates, and time-to-resolution.</p>
         </div>
       </div>
 
@@ -225,8 +259,8 @@
       </div>
 
       <div style="margin: 48px 0 0; display: flex; gap: 16px; flex-wrap: wrap;">
-        <a href="#projects" style="background: none; border: 1px solid #1C1A16; border-radius: 999px; padding: 12px 22px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: #1C1A16; text-decoration: none;">See side projects</a>
-        <a href="#contact" style="background: var(--accent-text); border: 1px solid var(--accent-text); border-radius: 999px; padding: 12px 22px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: #FAF8F3; text-decoration: none;">Get in touch &rarr;</a>
+        <a href="#projects" class="btn">See side projects</a>
+        <a href="#contact" class="btn btn-primary">Get in touch &rarr;</a>
       </div>
     </section>
 
@@ -235,12 +269,12 @@
       <div style="padding: 88px 0 0;">
         <p style="margin: 0 0 28px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #6E675C;">Side projects</p>
         <h1 class="title" style="margin: 0; font-family: 'Newsreader', serif; font-weight: 400; line-height: 1.06; letter-spacing: -0.02em; color: #1C1A16; max-width: 14ch;">Things built for the love of building.</h1>
-        <p style="margin: 28px 0 0; font-size: 19px; line-height: 1.6; color: #4A453D; max-width: 52ch;">Projects I build in my own time.</p>
       </div>
 
       <div style="margin-top: 52px; display: flex; flex-direction: column; gap: 28px;">
 
-        <a href="https://www.homesums.co.uk/" target="_blank" rel="noopener" style="display: block; text-decoration: none; border: 1px solid #E6E0D2; border-radius: 10px; overflow: hidden; background: #FFFFFF;">
+        <a href="https://www.homesums.co.uk/" target="_blank" rel="noopener" class="card-link" style="display: block; text-decoration: none; border: 1px solid #E6E0D2; border-radius: 10px; overflow: hidden; background: #FFFFFF;">
+          <img src="images/homesums.webp" width="1440" height="810" loading="lazy" alt="HomeSums homepage asking &ldquo;Are we paying too much for this house?&rdquo;, with a form for postcode, asking price and kind of home." style="display: block; width: 100%; height: auto; border-bottom: 1px solid #E6E0D2;">
           <div style="padding: 30px;">
             <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
               <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-text); border: 1px solid #E6E0D2; border-radius: 999px; padding: 5px 11px;">Web app</span>
@@ -258,9 +292,11 @@
         </a>
 
         <div style="border: 1px solid #E6E0D2; border-radius: 10px; overflow: hidden; background: #FFFFFF;">
+          <img src="images/darkroom-timer.webp" width="1440" height="810" loading="lazy" alt="Three Darkroom Timer screens in red on black: an enlarger timer with a large start button, a 30-second countdown, and process presets for different papers and developers." style="display: block; width: 100%; height: auto; border-bottom: 1px solid #E6E0D2;">
           <div style="padding: 30px;">
             <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
               <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-text); border: 1px solid #E6E0D2; border-radius: 999px; padding: 5px 11px;">iOS app</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6E675C;">Not yet released</span>
             </div>
             <h2 style="margin: 18px 0 0; font-family: 'Newsreader', serif; font-size: 28px; font-weight: 500; color: #1C1A16; letter-spacing: -0.01em;">Darkroom Timer</h2>
             <p style="margin: 12px 0 0; font-size: 16px; line-height: 1.62; color: #4A453D; max-width: 56ch;">A precision timer for analogue darkroom printing, designed for working under red light. It includes process presets for common papers and films, chemistry tracking, and hands-free voice control.</p>
@@ -294,14 +330,14 @@
       </div>
 
       <div style="margin-top: 40px; display: flex; flex-direction: column; gap: 0; border: 1px solid #E6E0D2; border-radius: 10px; overflow: hidden; background: #FFFFFF;">
-        <a href="mailto:huwrose@googlemail.com" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 26px; text-decoration: none; border-bottom: 1px solid #E6E0D2;">
+        <a href="mailto:huwrose@googlemail.com" class="row-link" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 26px; text-decoration: none; border-bottom: 1px solid #E6E0D2;">
           <span style="display: flex; flex-direction: column; gap: 4px;">
             <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: #6E675C;">Email</span>
             <span style="font-size: 18px; color: #1C1A16;">huwrose@googlemail.com</span>
           </span>
           <span style="font-size: 20px; color: var(--accent-text);">&#8599;</span>
         </a>
-        <a href="https://www.linkedin.com/in/huw-rose/" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 26px; text-decoration: none;">
+        <a href="https://www.linkedin.com/in/huw-rose/" target="_blank" rel="noopener" class="row-link" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 26px; text-decoration: none;">
           <span style="display: flex; flex-direction: column; gap: 4px;">
             <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: #6E675C;">LinkedIn</span>
             <span style="font-size: 18px; color: #1C1A16;">in/huw-rose</span>
