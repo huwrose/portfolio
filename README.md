@@ -1,9 +1,12 @@
 # Huw Rose — Portfolio
 
-Personal portfolio site. Single-page, no build step: open `index.html` in a browser or serve the folder with any static host.
+Personal portfolio site. Static, no build step. Serve the folder with any static host; locally, run `python3 -m http.server` and open http://localhost:8000.
 
 ## Structure
-- `index.html` — the site (About, Case study, Projects, Contact), screens switched with vanilla JS
+- `index.html` — the site (About, Projects, Contact), screens switched with vanilla JS
+- `case-study/index.html` — the case study, on its own page
+- `styles.css` — styles shared by both pages
+- `images/` — screenshots and link preview images
 - `favicon.*` / `apple-touch-icon.png` — icons
 - `Portfolio.dc.html` — original design source (not used by the live site)
 
