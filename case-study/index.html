@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case study: Automating identity and document checks — Huw Rose</title>
+<meta name="description" content="How a small squad at Motorway used model-backed verification to automate routine document and identity checks, cutting the third-party vendor’s workload by 30%.">
+<link rel="canonical" href="https://huwrose.co.uk/case-study/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Huw Rose">
+<meta property="og:title" content="Automating identity and document checks at Motorway">
+<meta property="og:description" content="How a small squad at Motorway used model-backed verification to automate routine document and identity checks, cutting the third-party vendor’s workload by 30%.">
+<meta property="og:url" content="https://huwrose.co.uk/case-study/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://huwrose.co.uk/images/preview-case-study.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Case study, Motorway: Automating identity and document checks. Huw Rose, Lead Product Manager.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32x32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../favicon-16x16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,18..72,400;0,18..72,500;1,18..72,400&display=swap">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<div style="min-height: 100vh; background: #FAF8F3;">
+
+  <header style="position: sticky; top: 0; z-index: 20; background: rgba(250,248,243,0.85); backdrop-filter: saturate(160%) blur(10px); border-bottom: 1px solid #E6E0D2;">
+    <div class="site-bar" style="max-width: 760px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+      <a href="../" class="site-name" style="text-decoration: none; font-family: 'Newsreader', serif; font-size: 19px; font-weight: 500; color: #1C1A16; letter-spacing: -0.01em;">Huw Rose</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../">About</a>
+        <a href="./" aria-current="page">Case study</a>
+        <a href="../#projects">Projects</a>
+        <a href="../#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main style="max-width: 760px; margin: 0 auto; padding: 0 24px;">
+
+    <article>
+      <div style="padding: 88px 0 0;">
+        <a href="../" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: #6E675C; text-decoration: none;">&larr; Back to about</a>
+        <p style="margin: 24px 0 16px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-text);">Case study &nbsp;·&nbsp; Motorway</p>
+        <h1 class="title-case" style="margin: 0; font-family: 'Newsreader', serif; font-weight: 400; line-height: 1.08; letter-spacing: -0.02em; color: #1C1A16; max-width: 18ch;">Automating identity and document checks.</h1>
+        <p style="margin: 18px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #6E675C;">Lead PM, Automation Squad &nbsp;·&nbsp; Feb 2023 &ndash; Mar 2026</p>
+        <p style="margin: 28px 0 0; font-size: 20px; line-height: 1.55; color: #3E3A33; max-width: 60ch;">A small squad used model-backed verification to automate routine document and identity checks, reducing the third-party verification vendor&rsquo;s workload by 30% without weakening fraud detection.</p>
+      </div>
+
+      <div style="margin-top: 44px;">
+        <h2 style="margin: 0 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-text); font-weight: 400;">01 &mdash; Context</h2>
+        <p style="margin: 0; font-size: 17px; line-height: 1.66; color: #3E3A33; max-width: 64ch;">Every sale on Motorway depends on two checks: that the seller is who they claim to be, and that the vehicle documents are genuine. For years a third-party operations team reviewed documents and cross-referenced identity by hand. This was slow and expensive, and it scaled linearly: every extra sale meant another minute of human review.</p>
+      </div>
+
+      <div style="margin-top: 40px;">
+        <h2 style="margin: 0 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-text); font-weight: 400;">02 &mdash; The problem</h2>
+        <p style="margin: 0 0 16px; font-size: 17px; line-height: 1.66; color: #3E3A33; max-width: 64ch;">As listing volume grew, manual verification became the bottleneck. Cost rose with volume, review times stretched and caused sellers to drop off, and accuracy varied between reviewers. Hiring more reviewers would have kept those costs scaling indefinitely, so we set out to identify <strong style="color: #1C1A16; font-weight: 600;">which checks needed a person and which did not.</strong></p>
+      </div>
+
+      <div style="margin-top: 40px;">
+        <h2 style="margin: 0 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-text); font-weight: 400;">03 &mdash; Constraints</h2>
+        <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; max-width: 64ch;">
+          <li style="display: flex; gap: 12px; font-size: 17px; line-height: 1.6; color: #3E3A33;"><span style="color: var(--accent-text);">&bull;</span> Fraud detection could not get weaker.</li>
+          <li style="display: flex; gap: 12px; font-size: 17px; line-height: 1.6; color: #3E3A33;"><span style="color: var(--accent-text);">&bull;</span> Compliance and ops had to understand and trust the system, so a black box was not an option.</li>
+          <li style="display: flex; gap: 12px; font-size: 17px; line-height: 1.6; color: #3E3A33;"><span style="color: var(--accent-text);">&bull;</span> Decisions had to be auditable after the fact.</li>
+          <li style="display: flex; gap: 12px; font-size: 17px; line-height: 1.6; color: #3E3A33;"><span style="color: var(--accent-text);">&bull;</span> A small squad: 2 PMs, engineering, and data science.</li>
+        </ul>
+      </div>
+
+      <div style="margin-top: 40px;">
+        <h2 style="margin: 0 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-text); font-weight: 400;">04 &mdash; The bet</h2>
+        <p style="margin: 0; font-size: 17px; line-height: 1.66; color: #3E3A33; max-width: 64ch;">We treated verification as a <strong style="color: #1C1A16; font-weight: 600;">triage problem.</strong> Computer vision validates document authenticity and AI-assisted cross-referencing confirms identity, each producing a confidence score. Only edge cases are routed to a human reviewer, so reviewers spend their time on the cases that need judgement.</p>
+        <div class="flow" role="group" aria-label="How a check is triaged">
+          <div class="flow-step"><strong>Seller submits</strong>Vehicle documents and identity details</div>
+          <svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="#6E675C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h17M13 1l5 5-5 5"/></svg>
+          <div class="flow-step"><strong>Models check</strong>Document validity and identity, each with a confidence score</div>
+          <svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="#6E675C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h17M13 1l5 5-5 5"/></svg>
+          <div class="flow-ends">
+            <div class="flow-step"><strong>Routine case</strong>No human review needed</div>
+            <div class="flow-step flow-human"><strong>Edge case</strong>A reviewer decides, using a console that shows the score and the reasons behind it</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 40px;">
+        <h2 style="margin: 0 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-text); font-weight: 400;">05 &mdash; What we shipped</h2>
+        <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; max-width: 64ch;">
+          <li style="display: flex; gap: 12px; font-size: 17px; line-height: 1.6; color: #3E3A33;"><span style="color: var(--accent-text);">01</span> A computer vision model for document validity, catching tampered and mismatched paperwork.</li>
+          <li style="display: flex; gap: 12px; font-size: 17px; line-height: 1.6; color: #3E3A33;"><span style="color: var(--accent-text);">02</span> AI-assisted identity cross-referencing across data sources.</li>
+          <li style="display: flex; gap: 12px; font-size: 17px; line-height: 1.6; color: #3E3A33;"><span style="color: var(--accent-text);">03</span> A reviewer console showing the confidence score and the reasons behind it.</li>
+        </ul>
+      </div>
+
+      <div style="margin-top: 48px; padding-top: 36px; border-top: 1px solid #E6E0D2;">
+        <h2 style="margin: 0 0 24px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-text); font-weight: 400;">06 &mdash; Outcome</h2>
+        <div class="outcome">
+          <div>
+            <div style="font-family: 'Newsreader', serif; font-size: 46px; line-height: 1; color: var(--accent);">30%</div>
+            <div style="margin-top: 10px; font-size: 13.5px; line-height: 1.45; color: #6E675C; max-width: 20ch;">reduction in the third-party vendor&rsquo;s workload</div>
+          </div>
+          <p style="margin: 0; font-size: 17px; line-height: 1.66; color: #3E3A33; max-width: 46ch;">Review turnaround got faster, and fraud detection held steady. We tracked it with the measurement system I&rsquo;d set up in my previous role: verification completion rates, hand-off rates, and time-to-resolution.</p>
+        </div>
+      </div>
+
+      <div style="margin-top: 44px; background: #F4F1E9; border: 1px solid #E6E0D2; border-radius: 8px; padding: 28px 30px;">
+        <h2 style="margin: 0 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #6E675C; font-weight: 400;">What I&rsquo;d do differently</h2>
+        <p style="margin: 0; font-size: 17px; line-height: 1.66; color: #3E3A33;">I&rsquo;d build the reviewer console earlier. We first treated it as a thin layer over the models, but it turned out to be the most important part of the product. Building the models was relatively straightforward; getting ops to trust them enough to act on their output took longer, and the console was where that trust was built.</p>
+      </div>
+
+      <div style="margin: 48px 0 0; display: flex; gap: 16px; flex-wrap: wrap;">
+        <a href="../#projects" class="btn">See side projects</a>
+        <a href="../#contact" class="btn btn-primary">Get in touch &rarr;</a>
+      </div>
+    </article>
+
+  </main>
+
+  <footer style="max-width: 760px; margin: 96px auto 0; padding: 28px 24px 40px; border-top: 1px solid #E6E0D2; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+    <span style="font-family: 'Newsreader', serif; font-size: 16px; color: #1C1A16;">Huw Rose</span>
+    <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6E675C;">2026</span>
+  </footer>
+
+</div>
+
+</body>
+</html>

@@ -25,60 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,18..72,400;0,18..72,500;1,18..72,400&display=swap">
-<style>
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; --accent: #C2542B; --accent-text: #B34B25; background: #FAF8F3; color: #1C1A16; font-family: 'Hanken Grotesk', system-ui, sans-serif; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
-  ::selection { background: rgba(194,84,43,0.18); }
-  a { color: inherit; }
-  .screen { display: none; }
-  .screen.is-active { display: block; }
-  .screen { scroll-margin-top: 120px; }
-  h1:focus { outline: none; }
-
-  .site-name { white-space: nowrap; }
-  .site-nav { display: flex; align-items: center; gap: 22px; }
-  .site-nav a { padding: 14px 0; margin: -10px 0; color: #6E675C; text-decoration: none; white-space: nowrap; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; }
-  .site-nav a:hover { color: #1C1A16; }
-  .site-nav a[aria-current] { color: var(--accent-text); }
-
-  h1 { text-wrap: balance; }
-  .title { font-size: clamp(40px, 11vw, 52px); }
-  .title-case { font-size: clamp(36px, 10vw, 46px); }
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-  .outcome { display: grid; grid-template-columns: 1fr 2fr; gap: 28px; }
-
-  .btn { display: inline-block; border: 1px solid #1C1A16; border-radius: 999px; padding: 14px 22px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; color: #1C1A16; transition: background-color 0.15s, color 0.15s, border-color 0.15s; }
-  .btn:hover { background: #1C1A16; color: #FAF8F3; }
-  .btn-primary { background: var(--accent-text); border-color: var(--accent-text); color: #FAF8F3; }
-  .btn-primary:hover { background: #8F3A1B; border-color: #8F3A1B; }
-  .card-link { transition: border-color 0.15s; }
-  .card-link:hover { border-color: #6E675C !important; }
-  .row-link { transition: background-color 0.15s; }
-  .row-link:hover { background: #F4F1E9; }
-  :focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
-  .row-link:focus-visible { outline-offset: -3px; }
-
-  .flow { display: grid; grid-template-columns: 1fr 28px 1.15fr 28px 1.35fr; align-items: center; margin: 28px 0 0; }
-  .flow-step { background: #FFFFFF; border: 1px solid #E6E0D2; border-radius: 8px; padding: 16px 18px; font-size: 14px; line-height: 1.5; color: #4A453D; }
-  .flow-step strong { display: block; font-size: 15px; font-weight: 600; color: #1C1A16; }
-  .flow-ends { display: grid; gap: 12px; }
-  .flow-human { border-color: var(--accent-text); }
-  .flow svg { display: block; margin: 0 auto; }
-
-  @media (max-width: 560px) {
-    .flow { grid-template-columns: 1fr; gap: 8px; }
-    .flow svg { transform: rotate(90deg); }
-    .site-bar { flex-direction: column; align-items: stretch !important; gap: 2px !important; padding: 12px 24px 0 !important; }
-    .site-nav { justify-content: space-between; gap: 10px; }
-    .site-nav a { margin: 0; letter-spacing: 0; }
-    .stats { grid-template-columns: 1fr; gap: 24px; }
-    .outcome { grid-template-columns: 1fr; gap: 20px; }
-    .stats > div { display: grid; grid-template-columns: 132px 1fr; align-items: center; }
-    .stats > div > div:last-child { margin-top: 0 !important; max-width: 28ch !important; }
-  }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-</style>
+<link rel="stylesheet" href="styles.css">
 <noscript><style>.screen { display: block; }</style></noscript>
 </head>
 <body>
@@ -90,7 +37,7 @@
       <a href="#about" class="site-name" style="text-decoration: none; font-family: 'Newsreader', serif; font-size: 19px; font-weight: 500; color: #1C1A16; letter-spacing: -0.01em;">Huw Rose</a>
       <nav class="site-nav" aria-label="Main">
         <a href="#about" data-nav="about">About</a>
-        <a href="#case" data-nav="case">Case study</a>
+        <a href="case-study/" data-nav="case">Case study</a>
         <a href="#projects" data-nav="projects">Projects</a>
         <a href="#contact" data-nav="contact">Contact</a>
       </nav>
@@ -141,7 +88,7 @@
               <span style="font-size: 15px; color: #6E675C;">Motorway</span>
               <span style="margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6E675C;">Feb 2023 &ndash; Mar 2026</span>
             </div>
-            <p style="margin: 0; font-size: 15.5px; line-height: 1.62; color: #4A453D; max-width: 62ch;">Led the Automation Squad shipping model-backed verification: computer vision for image quality, document validity classification, and AI-assisted identity cross-referencing. Reduced the third-party verification vendor&rsquo;s workload by 30%. Built a lead-prioritisation engine that lifted lead conversion by 20%, and automated settlement-letter checks with finance houses, lifting conversion for that segment by 5%. Managed two PMs for a year. <a href="#case" style="font-family: inherit; font-size: 15.5px; color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap;">Read the case study &rarr;</a></p>
+            <p style="margin: 0; font-size: 15.5px; line-height: 1.62; color: #4A453D; max-width: 62ch;">Led the Automation Squad shipping model-backed verification: computer vision for image quality, document validity classification, and AI-assisted identity cross-referencing. Reduced the third-party verification vendor&rsquo;s workload by 30%. Built a lead-prioritisation engine that lifted lead conversion by 20%, and automated settlement-letter checks with finance houses, lifting conversion for that segment by 5%. Managed two PMs for a year. <a href="case-study/" style="font-family: inherit; font-size: 15.5px; color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap;">Read the case study &rarr;</a></p>
           </div>
 
           <div style="display: flex; flex-direction: column; gap: 8px; padding: 26px 0; border-top: 1px solid #E6E0D2;">
@@ -183,83 +130,7 @@
       </div>
 
       <div style="margin: 48px 0 0; display: flex; gap: 16px; flex-wrap: wrap;">
-        <a href="#case" class="btn">Read the case study</a>
-        <a href="#contact" class="btn btn-primary">Get in touch &rarr;</a>
-      </div>
-    </section>
-
-    <!-- CASE STUDY -->
-    <section class="screen" id="case" data-screen="case">
-      <div style="padding: 88px 0 0;">
-        <a href="#about" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: #6E675C; text-decoration: none;">&larr; Back to about</a>
-        <p style="margin: 24px 0 16px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-text);">Case study &nbsp;·&nbsp; Motorway</p>
-        <h1 class="title-case" style="margin: 0; font-family: 'Newsreader', serif; font-weight: 400; line-height: 1.08; letter-spacing: -0.02em; color: #1C1A16; max-width: 18ch;">Automating identity and document checks.</h1>
-        <p style="margin: 18px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #6E675C;">Lead PM, Automation Squad &nbsp;·&nbsp; Feb 2023 &ndash; Mar 2026</p>
-        <p style="margin: 28px 0 0; font-size: 20px; line-height: 1.55; color: #3E3A33; max-width: 60ch;">A small squad used model-backed verification to automate routine document and identity checks, reducing the third-party verification vendor&rsquo;s workload by 30% without weakening fraud detection.</p>
-      </div>
-
-      <div style="margin-top: 44px;">
-        <h2 style="margin: 0 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-text); font-weight: 400;">01 &mdash; Context</h2>
-        <p style="margin: 0; font-size: 17px; line-height: 1.66; color: #3E3A33; max-width: 64ch;">Every sale on Motorway depends on two checks: that the seller is who they claim to be, and that the vehicle documents are genuine. For years a third-party operations team reviewed documents and cross-referenced identity by hand. This was slow and expensive, and it scaled linearly: every extra sale meant another minute of human review.</p>
-      </div>
-
-      <div style="margin-top: 40px;">
-        <h2 style="margin: 0 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-text); font-weight: 400;">02 &mdash; The problem</h2>
-        <p style="margin: 0 0 16px; font-size: 17px; line-height: 1.66; color: #3E3A33; max-width: 64ch;">As listing volume grew, manual verification became the bottleneck. Cost rose with volume, review times stretched and caused sellers to drop off, and accuracy varied between reviewers. Hiring more reviewers would have kept those costs scaling indefinitely, so we set out to identify <strong style="color: #1C1A16; font-weight: 600;">which checks needed a person and which did not.</strong></p>
-      </div>
-
-      <div style="margin-top: 40px;">
-        <h2 style="margin: 0 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-text); font-weight: 400;">03 &mdash; Constraints</h2>
-        <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; max-width: 64ch;">
-          <li style="display: flex; gap: 12px; font-size: 17px; line-height: 1.6; color: #3E3A33;"><span style="color: var(--accent-text);">&bull;</span> Fraud detection could not get weaker.</li>
-          <li style="display: flex; gap: 12px; font-size: 17px; line-height: 1.6; color: #3E3A33;"><span style="color: var(--accent-text);">&bull;</span> Compliance and ops had to understand and trust the system, so a black box was not an option.</li>
-          <li style="display: flex; gap: 12px; font-size: 17px; line-height: 1.6; color: #3E3A33;"><span style="color: var(--accent-text);">&bull;</span> Decisions had to be auditable after the fact.</li>
-          <li style="display: flex; gap: 12px; font-size: 17px; line-height: 1.6; color: #3E3A33;"><span style="color: var(--accent-text);">&bull;</span> A small squad: 2 PMs, engineering, and data science.</li>
-        </ul>
-      </div>
-
-      <div style="margin-top: 40px;">
-        <h2 style="margin: 0 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-text); font-weight: 400;">04 &mdash; The bet</h2>
-        <p style="margin: 0; font-size: 17px; line-height: 1.66; color: #3E3A33; max-width: 64ch;">We treated verification as a <strong style="color: #1C1A16; font-weight: 600;">triage problem.</strong> Computer vision validates document authenticity and AI-assisted cross-referencing confirms identity, each producing a confidence score. Only edge cases are routed to a human reviewer, so reviewers spend their time on the cases that need judgement.</p>
-        <div class="flow" role="group" aria-label="How a check is triaged">
-          <div class="flow-step"><strong>Seller submits</strong>Vehicle documents and identity details</div>
-          <svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="#6E675C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h17M13 1l5 5-5 5"/></svg>
-          <div class="flow-step"><strong>Models check</strong>Document validity and identity, each with a confidence score</div>
-          <svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="#6E675C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h17M13 1l5 5-5 5"/></svg>
-          <div class="flow-ends">
-            <div class="flow-step"><strong>Routine case</strong>No human review needed</div>
-            <div class="flow-step flow-human"><strong>Edge case</strong>A reviewer decides, using a console that shows the score and the reasons behind it</div>
-          </div>
-        </div>
-      </div>
-
-      <div style="margin-top: 40px;">
-        <h2 style="margin: 0 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-text); font-weight: 400;">05 &mdash; What we shipped</h2>
-        <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; max-width: 64ch;">
-          <li style="display: flex; gap: 12px; font-size: 17px; line-height: 1.6; color: #3E3A33;"><span style="color: var(--accent-text);">01</span> A computer vision model for document validity, catching tampered and mismatched paperwork.</li>
-          <li style="display: flex; gap: 12px; font-size: 17px; line-height: 1.6; color: #3E3A33;"><span style="color: var(--accent-text);">02</span> AI-assisted identity cross-referencing across data sources.</li>
-          <li style="display: flex; gap: 12px; font-size: 17px; line-height: 1.6; color: #3E3A33;"><span style="color: var(--accent-text);">03</span> A reviewer console showing the confidence score and the reasons behind it.</li>
-        </ul>
-      </div>
-
-      <div style="margin-top: 48px; padding-top: 36px; border-top: 1px solid #E6E0D2;">
-        <h2 style="margin: 0 0 24px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-text); font-weight: 400;">06 &mdash; Outcome</h2>
-        <div class="outcome">
-          <div>
-            <div style="font-family: 'Newsreader', serif; font-size: 46px; line-height: 1; color: var(--accent);">30%</div>
-            <div style="margin-top: 10px; font-size: 13.5px; line-height: 1.45; color: #6E675C; max-width: 20ch;">reduction in the third-party vendor&rsquo;s workload</div>
-          </div>
-          <p style="margin: 0; font-size: 17px; line-height: 1.66; color: #3E3A33; max-width: 46ch;">Review turnaround got faster, and fraud detection held steady. We tracked it with the measurement system I&rsquo;d set up in my previous role: verification completion rates, hand-off rates, and time-to-resolution.</p>
-        </div>
-      </div>
-
-      <div style="margin-top: 44px; background: #F4F1E9; border: 1px solid #E6E0D2; border-radius: 8px; padding: 28px 30px;">
-        <h2 style="margin: 0 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #6E675C; font-weight: 400;">What I&rsquo;d do differently</h2>
-        <p style="margin: 0; font-size: 17px; line-height: 1.66; color: #3E3A33;">I&rsquo;d build the reviewer console earlier. We first treated it as a thin layer over the models, but it turned out to be the most important part of the product. Building the models was relatively straightforward; getting ops to trust them enough to act on their output took longer, and the console was where that trust was built.</p>
-      </div>
-
-      <div style="margin: 48px 0 0; display: flex; gap: 16px; flex-wrap: wrap;">
-        <a href="#projects" class="btn">See side projects</a>
+        <a href="case-study/" class="btn">Read the case study</a>
         <a href="#contact" class="btn btn-primary">Get in touch &rarr;</a>
       </div>
     </section>
@@ -358,18 +229,20 @@
 
 <script>
   (function () {
+    // The case study used to live at #case. Keep old links working.
+    if (location.hash === '#case') { location.replace('case-study/'); return; }
+
     var screens = document.querySelectorAll('[data-screen]');
     var navLinks = document.querySelectorAll('[data-nav]');
     var baseTitle = document.title;
     var titles = {
-      case: 'Case study: Automating identity and document checks — Huw Rose',
       projects: 'Side projects — Huw Rose',
       contact: 'Contact — Huw Rose'
     };
 
     function current() {
       var name = location.hash.slice(1);
-      return /^(about|case|projects|contact)$/.test(name) ? name : 'about';
+      return /^(about|projects|contact)$/.test(name) ? name : 'about';
     }
 
     function show(name) {
@@ -390,11 +263,12 @@
     }
 
     history.scrollRestoration = 'manual';
-    document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    document.querySelectorAll('a[href]').forEach(function (a) {
       a.addEventListener('click', saveScroll);
     });
     window.addEventListener('pagehide', saveScroll);
     window.addEventListener('hashchange', function () {
+      if (location.hash === '#case') { location.replace('case-study/'); return; }
       show(current());
       // Move focus with the screen so keyboard and screen reader users aren't left behind.
       var heading = document.querySelector('.screen.is-active h1');
